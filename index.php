@@ -1,35 +1,22 @@
-
-<!DOCTYPE html>
-//$name= "Hello World "; // variables can start with underscore then numbers aka $_123name
-//$or="own rules ";
-//$age=31;
-//echo $name;
-//echo $or;
-//echo print $age; // print value always returns 1 //output is 311
-//echo " ", "Stage ", "2027 "; // works with string or char
-// variables are assigned by vale naturally
-//variable by reference $x=1; $y=&$x
-// variable now changes with original x becuase it's reference
-//
-//$name= "Azmi Shalabawi Ambition";
-
-//echo "Hello $name"; //works
-//echo "Hello {$name}"; //works
-//echo  'Hello ' .$name;
-// Comment Symbols // or # for a single line
-// Comment Symbols /* */ for multiple lines
-
-
-<html>
-<body>
-
-<h1>
- <?=   'My First Heading With Embeded PHP' ?>
-</h1>
 <?php
-echo '<p>My first paragraph with embeded PHP</p>';
-echo '<p> 10.5 with embeded PHP</p>';
+
+//Constants
+// $ sign only use for variables
+// boolean true values are printed as one
+//const function defines as run time. Prefrebly don't use
+define('STATUS_PAID', 'paid');
+const isTall=true;
+
+echo STATUS_PAID;
+echo isTall;
+//check if constant is defined
+
+echo defined('STATUS_PAID');
+
+// use $ the name to define variable
+
+$name= 'Kid Mika Shalabawi';
+
+echo $name;
 ?>
-</body>
-</html>
 
