@@ -1,22 +1,16 @@
 <?php
 
-//Constants
-// $ sign only use for variables
-// boolean true values are printed as one
-//const function defines as run time. Prefrebly don't use
-define('STATUS_PAID', 'paid');
-const isTall=true;
+/* INTEGERS*/
 
-echo STATUS_PAID;
-echo isTall;
-//check if constant is defined
+$x= PHP_INT_MAX; // if added by 1 is turned to float
 
-echo defined('STATUS_PAID');
+// can be cast back into int by (int) or (integer)
 
-// use $ the name to define variable
 
-$name= 'Kid Mika Shalabawi';
+$x= (int) 5.98; // Will become 5 rounded down\
+$y= (int) '87hdjdkkd'; // Will return 87 and remove characters
+$z= (int) null; // will convert value into 0
+$n= 2_000_000_000 // Adds readability to numbers
 
-echo $name;
 ?>
 
