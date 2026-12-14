@@ -1,27 +1,22 @@
 <?php
 
-/*
- BOOLEANS
-*/
+//Constants
+// $ sign only use for variables
+// boolean true values are printed as one
+//const function defines as run time. Prefrebly don't use
+define('STATUS_PAID', 'paid');
+const isTall=true;
 
-$isComplete='false';
+echo STATUS_PAID;
+echo isTall;
+//check if constant is defined
 
-// integers 0 -0 false
-// floats 0.0 -0.0 false
-// '' = false
-// '0' = false
-// [] = false
-// null = false
+echo defined('STATUS_PAID');
 
-//var_dump(is_bool($isComplete));
+// use $ the name to define variable
 
-if($isComplete){
-    // do something
-    echo 'success';
-} else {
-    // do something
-    echo 'fail';
-}
+$name= 'Kid Mika Shalabawi';
 
+echo $name;
 ?>
 
