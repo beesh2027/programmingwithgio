@@ -1,16 +1,27 @@
 <?php
 
-/* INTEGERS*/
+/*
+ BOOLEANS
+*/
 
-$x= PHP_INT_MAX; // if added by 1 is turned to float
+$isComplete='false';
 
-// can be cast back into int by (int) or (integer)
+// integers 0 -0 false
+// floats 0.0 -0.0 false
+// '' = false
+// '0' = false
+// [] = false
+// null = false
 
+//var_dump(is_bool($isComplete));
 
-$x= (int) 5.98; // Will become 5 rounded down\
-$y= (int) '87hdjdkkd'; // Will return 87 and remove characters
-$z= (int) null; // will convert value into 0
-$n= 2_000_000_000 // Adds readability to numbers
+if($isComplete){
+    // do something
+    echo 'success';
+} else {
+    // do something
+    echo 'fail';
+}
 
 ?>
 
