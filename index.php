@@ -1,22 +1,31 @@
 <?php
 
-//Constants
-// $ sign only use for variables
-// boolean true values are printed as one
-//const function defines as run time. Prefrebly don't use
-define('STATUS_PAID', 'paid');
-const isTall=true;
+/*
+ Data Types & Type Casting
 
-echo STATUS_PAID;
-echo isTall;
-//check if constant is defined
+# 4 Scalar Types
+    #bool - true / false
+    # int intger 1, 2, -15, 30
+    # float 1.5, -3.2
+    # string "Kid Mika", "Gio"
 
-echo defined('STATUS_PAID');
 
-// use $ the name to define variable
+# 4 Compound Types
 
-$name= 'Kid Mika Shalabawi';
+    # arrays
+    # objects
+    # callable
+    # iterable
 
-echo $name;
+# 2 Special Types
+
+    # resource
+    # null
+
+# set declare(strict_types=1);
+# if I want to prevent type conversions
+
+
+*/
 ?>
 
