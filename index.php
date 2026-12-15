@@ -1,27 +1,11 @@
 <?php
 
-/*
- BOOLEANS
-*/
-
-$isComplete='false';
-
-// integers 0 -0 false
-// floats 0.0 -0.0 false
-// '' = false
-// '0' = false
-// [] = false
-// null = false
-
-//var_dump(is_bool($isComplete));
-
-if($isComplete){
-    // do something
-    echo 'success';
-} else {
-    // do something
-    echo 'fail';
-}
-
+/* FLOATS
+ */
+$x=floor((0.1+0.7)*10);
+// returns 7.9999999
+//When floored is 7
+//ceil function rounds eveything up
+echo PHP_FLOAT_MAX *2; // returns INF
 ?>
 
