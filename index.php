@@ -1,11 +1,33 @@
 <?php
+/* STRINGS */
 
-/* FLOATS
- */
-$x=floor((0.1+0.7)*10);
-// returns 7.9999999
-//When floored is 7
-//ceil function rounds eveything up
-echo PHP_FLOAT_MAX *2; // returns INF
+$firstname = 'Omar';
+$lastName = "Shalabawi";
+// Never use single quotes
+echo $firstname[0];
+$firstname[0] = 'M';
+
+// Heredoc
+
+// Here can write html // Don't use now doc
+$text= <<<TEXT
+Line1 $firstname
+Line2 $lastName
+Line3
+TEXT;
+
+echo nl2br($text);
+
+// Nowdoc
+
+$text= <<<TEXT
+Line1 $firstname
+Line2 $lastName
+Line3
+TEXT;
+
+echo '<br />';
+echo nl2br($text);
+
 ?>
 
