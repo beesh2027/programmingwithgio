@@ -1,33 +1,37 @@
 <?php
-/* STRINGS */
+/* Arrays */
 
-$firstname = 'Omar';
-$lastName = "Shalabawi";
-// Never use single quotes
-echo $firstname[0];
-$firstname[0] = 'M';
+$programmingLanguages = ["PHP","Java","Python"]; // Array
 
-// Heredoc
+echo $programmingLanguages[0]; // prints array ay location 0
+echo "<br />"; // Break Line
+var_dump(isset($programmingLanguages[3])); // Vardump shows data type
 
-// Here can write html // Don't use now doc
-$text= <<<TEXT
-Line1 $firstname
-Line2 $lastName
-Line3
-TEXT;
+echo '<pre>'; // add preformated text paragraph
+print_r($programmingLanguages); // print array
+echo '</pre>';
 
-echo nl2br($text);
+echo count($programmingLanguages); // print count
 
-// Nowdoc
+//$programmingLanguages[]="C++"; // add single value to array
+array_push($programmingLanguages, "C++", "C","GO"); // array push function
+echo '<pre>';
+print_r($programmingLanguages); // print array after vales are added
+echo '</pre>';
 
-$text= <<<TEXT
-Line1 $firstname
-Line2 $lastName
-Line3
-TEXT;
+echo count($programmingLanguages); // print new array count
 
-echo '<br />';
-echo nl2br($text);
+
+// array with assigned indecies
+$plVersions = [
+    'php'=>'8.0',
+    'python'=>'3.9'
+];
+$newLang="go";
+$plVersions[$newLang]="1.15";
+echo '<pre>';
+print_r($plVersions);
+echo '</pre>';
 
 ?>
 
