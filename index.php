@@ -1,330 +1,536 @@
 <?php
 declare(strict_types=1);
 
-/*
-|--------------------------------------------------------------------------
-| PHP Functions: A Guide with Examples
-|--------------------------------------------------------------------------
-| Run this file with:  php php-functions-examples.php
-|
-| A function is a reusable block of code. You write it once, then call it
-| as many times as you want.
-|
-| Basic syntax:
-|
-|   function functionName(parameters): returnType
-|   {
-|       // code
-|       return $value;
-|   }
-|
-| `declare(strict_types=1);` (top of file) makes PHP strict about types:
-| passing "5" (string) to an int parameter throws an error instead of
-| silently converting. It is good practice and Laravel code uses it often.
-*/
+/* Section from Video Course */
 
-
-// ---------------------------------------------------------------------------
-// 1. The simplest function: no parameters, no return value
-// ---------------------------------------------------------------------------
-// `void` means the function does not return anything.
-function sayHello(): void
-{
-    echo "Hello, world!\n";
-}
-
-sayHello(); // Calling the function: prints "Hello, world!"
-
-
-// ---------------------------------------------------------------------------
-// 2. Function with parameters
-// ---------------------------------------------------------------------------
-// Parameters are inputs. Here `string $name` means $name must be a string.
-function greet(string $name): void
-{
-    echo "Hello, $name!\n";
-}
-
-greet("Ahmed");  // Hello, Ahmed!
-greet("Sara");   // Hello, Sara!
-
-
-// ---------------------------------------------------------------------------
-// 3. Function that returns a value
-// ---------------------------------------------------------------------------
-// `: int` after the parentheses is the return type.
-// `return` sends a value back to whoever called the function.
-function add(int $a, int $b): int
-{
-    return $a + $b;
-}
-
-$sum = add(5, 3);
-echo "5 + 3 = $sum\n"; // 5 + 3 = 8
-
-
-// ---------------------------------------------------------------------------
-// 4. Default parameter values
-// ---------------------------------------------------------------------------
-// If the caller doesn't pass an argument, the default is used.
-// Parameters with defaults should come AFTER required ones.
-function welcome(string $name, string $greeting = "Welcome"): string
-{
-    return "$greeting, $name!";
-}
-
-echo welcome("Omar") . "\n";            // Welcome, Omar!
-echo welcome("Omar", "Good morning") . "\n"; // Good morning, Omar!
-
-
-// ---------------------------------------------------------------------------
-// 5. Named arguments (PHP 8+)
-// ---------------------------------------------------------------------------
-// You can pass arguments by name, in any order. Very readable, and used a
-// lot in modern Laravel code.
-echo welcome(greeting: "Hi", name: "Laila") . "\n"; // Hi, Laila!
-
-
-// ---------------------------------------------------------------------------
-// 6. Nullable types and union types
-// ---------------------------------------------------------------------------
-// `?string` means "a string OR null".
-function describeUser(string $name, ?int $age = null): string
-{
-    if ($age === null) {
-        return "$name (age unknown)";
-    }
-    return "$name is $age years old";
-}
-
-echo describeUser("Mona") . "\n";      // Mona (age unknown)
-echo describeUser("Mona", 25) . "\n";  // Mona is 25 years old
-
-// Union type: accepts int OR float, and returns int OR float.
-function double(int|float $number): int|float
-{
-    return $number * 2;
-}
-
-echo double(4) . "\n";    // 8
-echo double(2.5) . "\n";  // 5
-
-
-// ---------------------------------------------------------------------------
-// 7. Returning multiple values (using an array)
-// ---------------------------------------------------------------------------
-// A function can return only one value, but that value can be an array.
-function minMax(array $numbers): array
-{
-    return [
-        'min' => min($numbers),
-        'max' => max($numbers),
-    ];
-}
-
-$result = minMax([4, 9, 1, 7]);
-echo "Min: {$result['min']}, Max: {$result['max']}\n"; // Min: 1, Max: 9
-
-// Destructuring the array into separate variables:
-['min' => $lowest, 'max' => $highest] = minMax([10, 20, 30]);
-echo "Lowest: $lowest, Highest: $highest\n";
-
-
-// ---------------------------------------------------------------------------
-// 8. Variadic functions (any number of arguments)
-// ---------------------------------------------------------------------------
-// `...$numbers` collects all extra arguments into an array.
-function sumAll(int ...$numbers): int
-{
+function sum(int|float ...$numbers){
     return array_sum($numbers);
 }
 
-echo sumAll(1, 2, 3) . "\n";        // 6
-echo sumAll(10, 20, 30, 40) . "\n"; // 100
+$x="sum";
+echo $x(1,2,3,4);
 
+/* Annonomys Functions */
 
-// ---------------------------------------------------------------------------
-// 9. Passing by reference (&)
-// ---------------------------------------------------------------------------
-// Normally PHP passes a COPY of the value. With `&`, the function changes
-// the ORIGINAL variable.
-function addTax(float &$price, float $rate = 0.14): void
-{
-    $price = $price + ($price * $rate);
-}
+$sumAnon = function(int|float ...$numbers){
+    return array_sum($numbers);
+};
+echo $sumAnon(1,2,3,4);
 
-$productPrice = 100.0;
-addTax($productPrice);
-echo "Price with tax: $productPrice\n"; // 114
-
-
-// ---------------------------------------------------------------------------
-// 10. Variable scope
-// ---------------------------------------------------------------------------
-// Variables created outside a function are NOT visible inside it
-// (and vice versa). Pass what you need as parameters.
-$siteName = "My Site";
-
-function showSiteNameWrong(): void
-{
-    // echo $siteName; // This would give an "Undefined variable" warning.
-}
-
-function showSiteName(string $siteName): void
-{
-    echo "Site: $siteName\n"; // Works because we passed it in.
-}
-
-showSiteName($siteName);
-
-// `static` keeps a variable's value between calls of the same function.
-function counter(): int
-{
-    static $count = 0; // Initialized only once
-    $count++;
-    return $count;
-}
-
-echo counter() . "\n"; // 1
-echo counter() . "\n"; // 2
-echo counter() . "\n"; // 3
-
-
-// ---------------------------------------------------------------------------
-// 11. Recursion (a function that calls itself)
-// ---------------------------------------------------------------------------
-// Needs a "base case" to stop, otherwise it runs forever.
-function factorial(int $n): int
-{
-    if ($n <= 1) {
-        return 1; // Base case
-    }
-    return $n * factorial($n - 1);
-}
-
-echo "5! = " . factorial(5) . "\n"; // 120
-
-
-// ---------------------------------------------------------------------------
-// 12. Anonymous functions (closures)
-// ---------------------------------------------------------------------------
-// A function without a name, stored in a variable.
-$square = function (int $x): int {
-    return $x * $x;
+/* Local Scope Use & Passing Reference */
+$x=1;
+$sumAnonI = function(int|float ...$numbers) use ($x) { // use (&$x) for passing reference
+    $x=15;
+    echo $x;
+    return array_sum($numbers);
 };
 
-echo $square(6) . "\n"; // 36
+/* Callables */
 
-// To use an outside variable inside a closure, import it with `use`.
-$taxRate = 0.14;
-$withTax = function (float $price) use ($taxRate): float {
-    return $price * (1 + $taxRate);
+$array1= [1,2,3,4,5,6,7,8,9];
+
+$array2= array_map(function($element){
+ return $element*2;
+} , $array1);
+
+echo "<pre>";
+print_r($array1);
+
+print_r($array2);
+
+echo "</pre>";
+
+
+/**
+ * ============================================================================
+ *  PHP FUNCTIONS GUIDE
+ *  Variable Functions, Anonymous Functions, Callables, Closures, Arrow Functions
+ * ============================================================================
+ *
+ *  Run it from the terminal:   php php_functions_guide.php
+ *  Or in the browser (wrap output in <pre>) via a local server.
+ *
+ *  Requires PHP 7.4+ (arrow functions). Section 3 also uses PHP 8.1+
+ *  (first-class callable syntax).
+ */
+
+// Small helper to print section titles nicely
+function section(string $title): void
+{
+    echo "\n" . str_repeat('=', 70) . "\n";
+    echo "  $title\n";
+    echo str_repeat('=', 70) . "\n";
+}
+
+
+/* ============================================================================
+ * 1. VARIABLE FUNCTIONS
+ * ============================================================================
+ * IDEA: If a variable holds a STRING that is the name of a function,
+ * putting () after the variable calls that function.
+ *
+ *     $name = 'strtoupper';
+ *     $name('hello');   // same as strtoupper('hello')
+ *
+ * The function to call is decided at RUNTIME, not when you write the code.
+ * Useful for: dynamic dispatch, simple plugin/hook systems, routing tables.
+ *
+ * CAUTIONS:
+ *  - Language constructs (echo, print, isset, empty, unset, include...)
+ *    are NOT functions, so they can't be called this way.
+ *  - Never build the function name from user input without whitelisting it:
+ *    it's a security hole (arbitrary function execution).
+ */
+section('1. VARIABLE FUNCTIONS');
+
+function sayHello(string $name): string
+{
+    return "Hello, $name!";
+}
+
+function sayGoodbye(string $name): string
+{
+    return "Goodbye, $name!";
+}
+
+// The variable holds the function's NAME as a string
+$func = 'sayHello';
+echo $func('Ahmed') . "\n";            // Hello, Ahmed!
+
+// Re-assign to call a different function using the same syntax
+$func = 'sayGoodbye';
+echo $func('Ahmed') . "\n";            // Goodbye, Ahmed!
+
+// Works with built-in functions too
+$func = 'strtoupper';
+echo $func('php is fun') . "\n";       // PHP IS FUN
+
+// Choosing a function dynamically (e.g. based on an action name)
+$action = 'sayHello';
+if (function_exists($action)) {        // ALWAYS check before calling
+    echo $action('World') . "\n";
+}
+
+// Variable METHODS and variable CLASSES work the same way
+class Greeter
+{
+    public function hi(string $n): string      { return "Hi $n"; }
+    public static function yo(string $n): string { return "Yo $n"; }
+}
+
+$obj    = new Greeter();
+$method = 'hi';
+echo $obj->$method('Sara') . "\n";             // Hi Sara  (variable method)
+
+$static = 'yo';
+echo Greeter::$static('Sara') . "\n";          // Yo Sara  (variable static method)
+
+$class = 'Greeter';
+$obj2  = new $class();                         // variable class name
+echo $obj2->hi('Omar') . "\n";                 // Hi Omar
+
+
+/* ============================================================================
+ * 2. ANONYMOUS FUNCTIONS (a.k.a. lambdas)
+ * ============================================================================
+ * A function WITHOUT a name. You usually store it in a variable or pass it
+ * directly as an argument.
+ *
+ *     $f = function ($x) { return $x * 2; };   // <-- note the ; at the end!
+ *
+ * Why the semicolon? Because it's an EXPRESSION being assigned, not a
+ * function declaration.
+ *
+ * Under the hood, every anonymous function is an object of class `Closure`.
+ *
+ * Useful for: short one-off callbacks (array_map, usort, array_filter...)
+ * where giving the function a name would be noise.
+ */
+section('2. ANONYMOUS FUNCTIONS');
+
+// 2.1 Stored in a variable and called like a normal function
+$square = function (int $n): int {
+    return $n * $n;
 };
+echo "square(5) = " . $square(5) . "\n";       // 25
 
-echo $withTax(200) . "\n"; // 228
+// 2.2 Proof that it's a Closure object
+echo "Type: " . get_class($square) . "\n";     // Closure
+var_dump($square instanceof Closure);          // bool(true)
 
-
-// ---------------------------------------------------------------------------
-// 13. Arrow functions (short closures, PHP 7.4+)
-// ---------------------------------------------------------------------------
-// Syntax: fn(parameters) => expression
-// They automatically capture outside variables (no `use` needed).
-$multiplier = 3;
-$triple = fn(int $x): int => $x * $multiplier;
-
-echo $triple(5) . "\n"; // 15
-
-
-// ---------------------------------------------------------------------------
-// 14. Functions as arguments (callbacks)
-// ---------------------------------------------------------------------------
-// Functions can be passed to other functions. PHP's built-in array_map,
-// array_filter, usort etc. work this way, and so does Laravel's collections.
+// 2.3 Passed directly as an argument (the most common use)
 $numbers = [1, 2, 3, 4, 5, 6];
 
-$squared = array_map(fn($n) => $n * $n, $numbers);
-echo implode(", ", $squared) . "\n"; // 1, 4, 9, 16, 25, 36
+$evens = array_filter($numbers, function (int $n): bool {
+    return $n % 2 === 0;
+});
+echo "Evens: " . implode(', ', $evens) . "\n"; // 2, 4, 6
 
-$evens = array_filter($numbers, fn($n) => $n % 2 === 0);
-echo implode(", ", $evens) . "\n";   // 2, 4, 6
+$doubled = array_map(function (int $n): int {
+    return $n * 2;
+}, $numbers);
+echo "Doubled: " . implode(', ', $doubled) . "\n";
 
-// Your own function that accepts a callback:
-function applyTwice(callable $fn, int $value): int
+// 2.4 Sorting with a custom comparison
+$people = [
+    ['name' => 'Sara', 'age' => 30],
+    ['name' => 'Ali',  'age' => 22],
+    ['name' => 'Omar', 'age' => 27],
+];
+usort($people, function (array $a, array $b): int {
+    return $a['age'] <=> $b['age'];            // spaceship operator
+});
+echo "Youngest first: " . implode(', ', array_column($people, 'name')) . "\n";
+
+// 2.5 Immediately Invoked Function Expression (IIFE)
+// Wrap in parentheses and call right away. Handy for isolating variables.
+$result = (function (int $a, int $b): int {
+    return $a + $b;
+})(3, 4);
+echo "IIFE result: $result\n";                 // 7
+
+// 2.6 IMPORTANT: an anonymous function CANNOT see outer variables by default
+$greeting = 'Hello';
+$noAccess = function () {
+    // echo $greeting;   // <-- Warning: Undefined variable (different scope!)
+    return isset($greeting) ? 'sees it' : 'cannot see $greeting';
+};
+echo $noAccess() . "\n";                       // cannot see $greeting
+// To access outer variables you need `use` (see Closures, section 4).
+
+
+/* ============================================================================
+ * 3. CALLABLES
+ * ============================================================================
+ * `callable` is NOT a function type — it's a TYPE HINT meaning
+ * "anything PHP knows how to call". All of these are callables:
+ *
+ *   1. String name of a function ........ 'strtoupper'
+ *   2. Anonymous function / Closure ..... function () {}  or  fn() => ...
+ *   3. Array [object, 'method'] ......... [$obj, 'hi']
+ *   4. Array [ClassName, 'staticMethod']  ['Greeter', 'yo']
+ *   5. String 'Class::staticMethod' ..... 'Greeter::yo'
+ *   6. Invokable object (has __invoke) .. new Multiplier(3)
+ *   7. First-class callable syntax ...... strlen(...)  (PHP 8.1+)
+ *
+ * Functions that accept callbacks (array_map, usort, ...) take any of these.
+ */
+section('3. CALLABLES');
+
+// A function that accepts ANY callable and uses it
+function applyTwice(callable $fn, mixed $value): mixed
 {
     return $fn($fn($value));
 }
 
-echo applyTwice(fn($x) => $x + 10, 5) . "\n"; // 25
+// 3.1 String function name
+echo "1) string name:      " . applyTwice('trim', '  hi  ') . "|\n";
+
+// 3.2 Closure
+echo "2) closure:          " . applyTwice(fn($x) => $x * 2, 5) . "\n";   // 20
+
+// 3.3 [object, 'method']
+class MathOps
+{
+    public function addTen(int $n): int         { return $n + 10; }
+    public static function triple(int $n): int  { return $n * 3; }
+}
+$ops = new MathOps();
+echo "3) [obj, method]:    " . applyTwice([$ops, 'addTen'], 1) . "\n";   // 21
+
+// 3.4 [ClassName, 'staticMethod'] and 'Class::method'
+echo "4) [Class, static]:  " . applyTwice(['MathOps', 'triple'], 2) . "\n"; // 18
+echo "5) 'Class::static':  " . applyTwice('MathOps::triple', 2) . "\n";     // 18
+
+// 3.5 Invokable object: a class with __invoke() can be used like a function
+class Multiplier
+{
+    public function __construct(private int $factor) {}
+
+    public function __invoke(int $n): int
+    {
+        return $n * $this->factor;
+    }
+}
+$times5 = new Multiplier(5);
+echo "6) invokable:        " . applyTwice($times5, 2) . "\n";            // 50
+echo "   direct call:      " . $times5(4) . "\n";                        // 20
+
+// 3.6 First-class callable syntax (PHP 8.1+): turn ANY function into a Closure
+// by writing (...) in place of the arguments.
+$len = strlen(...);                       // Closure from built-in function
+echo "7) first-class:      " . $len('abcdef') . "\n";                    // 6
+$addTen = $ops->addTen(...);              // from an object method
+$triple = MathOps::triple(...);           // from a static method
+echo "   addTen(5)=" . $addTen(5) . ", triple(5)=" . $triple(5) . "\n";
+
+// 3.7 Checking and calling callables manually
+var_dump(is_callable('strtoupper'));      // true
+var_dump(is_callable('no_such_function'));// false
+var_dump(is_callable([$ops, 'addTen']));  // true
+
+// call_user_func: call a callable with arguments
+echo call_user_func('strtoupper', 'abc') . "\n";                        // ABC
+// call_user_func_array: arguments passed as an ARRAY
+echo call_user_func_array([$ops, 'addTen'], [5]) . "\n";                // 15
+// Modern alternative: just use the spread operator
+$args = [5];
+echo $ops->addTen(...$args) . "\n";                                     // 15
+
+// 3.8 Closure::fromCallable (older way to convert, works on PHP 7.1+)
+$upper = Closure::fromCallable('strtoupper');
+echo $upper('converted') . "\n";                                        // CONVERTED
 
 
-// ---------------------------------------------------------------------------
-// 15. Functions returning functions
-// ---------------------------------------------------------------------------
+/* ============================================================================
+ * 4. CLOSURES
+ * ============================================================================
+ * A CLOSURE is an anonymous function that CAPTURES variables from the scope
+ * where it was created. In PHP you capture them explicitly with `use (...)`.
+ *
+ *     $tax = 0.15;
+ *     $withTax = function ($price) use ($tax) { return $price * (1 + $tax); };
+ *
+ * KEY RULES:
+ *  - `use ($x)`   captures BY VALUE: a COPY taken when the closure is CREATED.
+ *                 Later changes to the outer $x are NOT seen inside.
+ *  - `use (&$x)`  captures BY REFERENCE: sees and can change the real variable.
+ *  - Inside a class, a closure automatically gets `$this` (bound to the object).
+ *
+ * TERMINOLOGY NOTE: In PHP, "Closure" is also the name of the class that all
+ * anonymous functions and arrow functions are instances of. In everyday talk,
+ * "closure" usually means "an anonymous function that uses `use`".
+ */
+section('4. CLOSURES');
+
+// 4.1 Capture by VALUE
+$taxRate = 0.15;
+$addTax = function (float $price) use ($taxRate): float {
+    return round($price * (1 + $taxRate), 2);
+};
+echo "100 with tax: " . $addTax(100) . "\n";                  // 115
+
+$taxRate = 0.50; // changing the outer variable AFTER creation...
+echo "Still 15%: " . $addTax(100) . "\n";                    // ...still 115 (copy!)
+
+// 4.2 Capture by REFERENCE (&)
+$counter = 0;
+$increment = function () use (&$counter): void {
+    $counter++;                                              // modifies the real $counter
+};
+$increment();
+$increment();
+$increment();
+echo "Counter after 3 calls: $counter\n";                    // 3
+
+// 4.3 Capturing multiple variables
+$prefix = 'Mr.';
+$suffix = 'Esq.';
+$formatName = function (string $name) use ($prefix, $suffix): string {
+    return "$prefix $name, $suffix";
+};
+echo $formatName('Smith') . "\n";
+
+// 4.4 Closure FACTORY: a function that RETURNS a closure.
+// Each returned closure remembers its own captured $factor.
 function makeMultiplier(int $factor): Closure
 {
-    return fn(int $x): int => $x * $factor;
+    return function (int $n) use ($factor): int {
+        return $n * $factor;
+    };
 }
+$double = makeMultiplier(2);
+$triple = makeMultiplier(3);
+echo "double(10)=" . $double(10) . ", triple(10)=" . $triple(10) . "\n";
 
-$timesTen = makeMultiplier(10);
-echo $timesTen(7) . "\n"; // 70
+// 4.5 Closure with PRIVATE STATE (a counter that remembers between calls)
+function makeCounter(): Closure
+{
+    $count = 0;                                 // lives on inside the closure
+    return function () use (&$count): int {
+        return ++$count;
+    };
+}
+$c1 = makeCounter();
+$c2 = makeCounter();                            // independent from $c1
+echo "c1: " . $c1() . ", " . $c1() . ", " . $c1() . "\n";   // 1, 2, 3
+echo "c2: " . $c2() . "\n";                                  // 1
+
+// 4.6 Closures inside classes automatically bind $this
+class ShoppingCart
+{
+    private array $items = [];
+    private float $discount = 0.10;
+
+    public function add(string $name, float $price): static
+    {
+        $this->items[$name] = $price;
+        return $this;
+    }
+
+    public function total(): float
+    {
+        // $this is available inside the closure automatically
+        $sum = array_sum(array_map(function (float $p) {
+            return $p * (1 - $this->discount);
+        }, $this->items));
+        return round($sum, 2);
+    }
+}
+$cart = (new ShoppingCart())->add('Book', 20)->add('Pen', 5);
+echo "Cart total (10% off): " . $cart->total() . "\n";        // 22.5
+
+// 4.7 Rebinding $this: Closure::bind / bindTo / call
+class Secret
+{
+    private string $code = '1234';
+}
+$peek = function () {
+    return $this->code;                          // private property!
+};
+// bindTo(newThis, scope): run the closure "as if" it were inside Secret
+$bound = $peek->bindTo(new Secret(), Secret::class);
+echo "Peeked code: " . $bound() . "\n";                      // 1234
+// call() = bind + invoke in one step
+echo "Via call(): " . $peek->call(new Secret()) . "\n";      // 1234
+// (Powerful, but break encapsulation, so use sparingly, e.g. in testing/frameworks.)
+
+// 4.8 Static closures: no $this binding (saves memory, prevents accidents)
+$pure = static function (int $a, int $b): int {
+    return $a + $b;
+};
+echo "Static closure: " . $pure(2, 3) . "\n";
 
 
-// ---------------------------------------------------------------------------
-// 16. First-class callable syntax (PHP 8.1+)
-// ---------------------------------------------------------------------------
-// Turn any existing function into a callable by adding (...)
-$upper = strtoupper(...);
-echo $upper("php is fun") . "\n"; // PHP IS FUN
-
-
-// ---------------------------------------------------------------------------
-// 17. Docblocks: documenting your functions
-// ---------------------------------------------------------------------------
-/**
- * Calculate the final price after discount.
+/* ============================================================================
+ * 5. ARROW FUNCTIONS (PHP 7.4+)
+ * ============================================================================
+ * Short syntax for SIMPLE anonymous functions:
  *
- * @param  float  $price     Original price
- * @param  float  $discount  Discount as a percentage (e.g. 10 for 10%)
- * @return float             Price after discount
+ *     fn(params) => expression
+ *
+ * DIFFERENCES from a regular closure:
+ *  1. Only ONE expression (no statements, no multi-line body, no `return`
+ *     keyword; the expression's value IS the return value).
+ *  2. Automatically captures outer variables BY VALUE: no `use` needed.
+ *     (It only captures variables it actually uses.)
+ *  3. Because capture is by value, it CANNOT modify outer variables.
+ *  4. Nested arrow functions work, and the inner one sees outer variables too.
+ *
+ *   Regular closure:  function ($x) use ($y) { return $x + $y; }
+ *   Arrow function:   fn($x) => $x + $y
  */
-function applyDiscount(float $price, float $discount): float
-{
-    return $price - ($price * $discount / 100);
-}
+section('5. ARROW FUNCTIONS');
 
-echo applyDiscount(200, 15) . "\n"; // 170
+// 5.1 Basic syntax
+$cube = fn(int $n): int => $n ** 3;
+echo "cube(3) = " . $cube(3) . "\n";                        // 27
 
+// 5.2 Compare closure vs arrow: same job
+$rate = 0.2;
+$closureVersion = function (float $p) use ($rate): float { return $p * (1 + $rate); };
+$arrowVersion   = fn(float $p): float => $p * (1 + $rate);   // auto-captures $rate
+echo "closure: " . $closureVersion(50) . " | arrow: " . $arrowVersion(50) . "\n";
 
-// ---------------------------------------------------------------------------
-// 18. Putting it together: a small real-world example
-// ---------------------------------------------------------------------------
-function calculateInvoiceTotal(array $items, float $taxRate = 0.14): float
-{
-    $subtotal = array_sum(
-        array_map(fn($item) => $item['price'] * $item['qty'], $items)
-    );
+// 5.3 Perfect for array functions: short and readable
+$prices = [10, 20, 30, 40];
+$discounted = array_map(fn($p) => $p * 0.9, $prices);
+echo "Discounted: " . implode(', ', $discounted) . "\n";
 
-    return round($subtotal * (1 + $taxRate), 2);
-}
+$expensive = array_filter($prices, fn($p) => $p > 15);
+echo "Over 15: " . implode(', ', $expensive) . "\n";
 
-$cart = [
-    ['name' => 'Keyboard', 'price' => 500, 'qty' => 1],
-    ['name' => 'Mouse',    'price' => 150, 'qty' => 2],
+$total = array_reduce($prices, fn($carry, $p) => $carry + $p, 0);
+echo "Total: $total\n";
+
+// 5.4 Sorting by a field
+$users = [
+    ['name' => 'Sara', 'age' => 30],
+    ['name' => 'Ali',  'age' => 22],
 ];
+usort($users, fn($a, $b) => $a['age'] <=> $b['age']);
+echo "Sorted: " . implode(', ', array_column($users, 'name')) . "\n";
 
-echo "Invoice total: " . calculateInvoiceTotal($cart) . "\n"; // 912
+// 5.5 Captured by VALUE: it takes a snapshot when created, and can't change
+// the outer variable
+$x = 1;
+$tryToChange = fn() => $x++;     // increments its own COPY only
+echo "Outer \$x is still: $x\n";                             // 1
+// If you need to modify an outer variable, use a regular closure with &:
+$y = 1;
+$realChange = function () use (&$y) { $y++; };
+$realChange();
+echo "Outer \$y is now: $y\n";                               // 2
+
+// 5.6 Nested arrow functions
+$add = fn(int $a) => fn(int $b) => $a + $b;   // inner sees $a automatically
+echo "Curried add(2)(3) = " . $add(2)(3) . "\n";             // 5
+
+// 5.7 Arrow functions inside classes also get $this
+class PriceList
+{
+    public function __construct(private float $vat = 0.14) {}
+
+    public function withVat(array $prices): array
+    {
+        return array_map(fn($p) => round($p * (1 + $this->vat), 2), $prices);
+    }
+}
+echo "With VAT: " . implode(', ', (new PriceList())->withVat([100, 200])) . "\n";
+
+// 5.8 What arrow functions CAN'T do (multi-statement logic):
+//     fn($x) => { $y = $x * 2; return $y; }   // SYNTAX ERROR
+// Use a regular anonymous function for that:
+$multi = function (int $x): int {
+    $y = $x * 2;
+    return $y + 1;
+};
+echo "Multi-statement closure: " . $multi(5) . "\n";         // 11
 
 
-/*
-|--------------------------------------------------------------------------
-| Quick tips
-|--------------------------------------------------------------------------
-| - Function names are NOT case-sensitive, but use camelCase by convention.
-| - Always add parameter and return types: they catch bugs early.
-| - Keep each function focused on ONE job.
-| - Prefer returning values over echoing inside the function; it makes the
-|   function reusable and testable.
-| - In Laravel you'll mostly write functions as METHODS inside classes
-|   (controllers, models), and use closures/arrow functions for routes and
-|   collections, so everything above carries over directly.
-*/
+/* ============================================================================
+ * 6. QUICK COMPARISON & WHEN TO USE WHAT
+ * ============================================================================
+ *
+ * | Feature              | Variable fn | Anonymous fn   | Closure (use) | Arrow fn   |
+ * |----------------------|-------------|----------------|---------------|------------|
+ * | Has a name?          | Yes (string)| No             | No            | No         |
+ * | Syntax               | $f()        | function(){}   | function() use| fn() =>    |
+ * | Access outer vars    | N/A         | No             | Yes (use)     | Auto (copy)|
+ * | Modify outer vars    | N/A         | No             | Yes (&)       | No         |
+ * | Multiple statements  | Yes         | Yes            | Yes           | No (1 expr)|
+ * | Is a Closure object? | No          | Yes            | Yes           | Yes        |
+ *
+ *  - Variable function ... pick a function by name at runtime
+ *  - Anonymous function .. one-off callback, no outer variables needed
+ *  - Closure (use) ....... need outer variables, by reference, or multi-line
+ *  - Arrow function ...... short one-liner callback (the most common modern choice)
+ *  - Callable ............ type hint for a parameter that accepts any of the above
+ *
+ * LARAVEL CONNECTION: closures and arrow functions are everywhere in Laravel:
+ * route definitions (Route::get('/', function () {...})), collections
+ * ($items->map(fn($i) => ...)), query builder callbacks, and service
+ * container bindings.
+ */
+section('6. PUTTING IT ALL TOGETHER');
+
+// Mini example combining everything: a tiny pipeline processor
+function pipeline(array $data, callable ...$steps): array
+{
+    foreach ($steps as $step) {                   // each step is a callable
+        $data = $step($data);
+    }
+    return $data;
+}
+
+$minAge = 18;
+$result = pipeline(
+    [['n' => 'Ali', 'age' => 17], ['n' => 'Sara', 'age' => 30], ['n' => 'Omar', 'age' => 25]],
+    fn($rows) => array_filter($rows, fn($r) => $r['age'] >= $minAge),    // arrow
+    function ($rows) { usort($rows, fn($a, $b) => $b['age'] <=> $a['age']); return $rows; }, // closure
+    fn($rows) => array_column($rows, 'n'),                               // arrow
+    'array_values'                                                        // variable-function string!
+);
+echo "Adults, oldest first: " . implode(', ', $result) . "\n";           // Sara, Omar
+
+echo "\nDone!\n";
