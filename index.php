@@ -1,24 +1,26 @@
 <?php
-/* Operators */
+/* Control Structures (if / else/ elseif/ else if) */
+$score="A";
+if ($score<=0||$score<=100) {
 
-
-// Arithmetic Operators (+ - * / % **)
-
-
-// Assignment Operators (= += -= /= %= **=)
-
-// String Operators (. )
-
-// Comparison  Operators (== != === !== > < >= <=)
-
-// Error Operator (@ with used case => $file = @file("nonexistent.txt");)
-
-// Increment/Decrement Operators(++ --)
-
-// Logical Operator (&&/and ||/or ! xor)
-
-// Bitwise Operators (& | ^ ~ <</*2 >>//2)
-
-// Array Operator (+ == != === !== )
+    if ($score > 90) {
+        echo "A";
+        if ($score >= 95) {
+            echo "+";
+        }
+    } elseif ($score >= 80) {
+        echo "B";
+    } elseif ($score >= 65) {
+        echo "C";
+    } elseif ($score >= 50) {
+        echo "D";
+    } else {
+        echo "F";
+    }
+}
+else
+{
+    echo "Invalid Score";
+}
 ?>
 
